@@ -3,232 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>五年级下册第三课《月是故乡明》知识闯关</title>
+    <title>五年级下册语文：第3课《月是故乡明》重点知识</title>
     <style>
         :root {
-            --primary-color: #4a90e2;
-            --success-color: #2ecc71;
-            --error-color: #e74c3c;
-            --bg-color: #f5f7fa;
+            --main-blue: #2c3e50;
+            --light-blue: #eef2f7;
+            --accent: #3498db;
+            --text-color: #333;
         }
 
         body {
-            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            background-color: var(--bg-color);
-            display: flex;
-            justify-content: center;
-            padding: 20px;
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9fbff;
             margin: 0;
+            padding: 0;
         }
 
-        .quiz-container {
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        h1 { color: var(--main-blue); font-size: 2.2rem; }
+        .author { color: #666; font-style: italic; }
+
+        section {
             background: white;
-            width: 100%;
-            max-width: 600px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             padding: 30px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+        h2 {
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            color: var(--main-blue);
+            margin-bottom: 25px;
         }
 
-        .lesson-info {
-            text-align: center;
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-
-        .question {
-            display: none; /* 初始隐藏，由JS控制显示 */
-        }
-
-        .question.active {
-            display: block;
-            animation: fadeIn 0.5s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .question-text {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            color: #2c3e50;
-        }
-
-        .options {
+        /* 生字词样式 */
+        .vocab-grid {
             display: grid;
-            gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
         }
 
-        .option-btn {
-            padding: 15px;
-            border: 2px solid #edeff2;
-            border-radius: 10px;
-            background: none;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s;
-            font-size: 1rem;
-        }
-
-        .option-btn:hover {
-            background-color: #f0f7ff;
-            border-color: var(--primary-color);
-        }
-
-        .correct {
-            background-color: var(--success-color) !important;
-            color: white;
-            border-color: var(--success-color);
-        }
-
-        .wrong {
-            background-color: var(--error-color) !important;
-            color: white;
-            border-color: var(--error-color);
-        }
-
-        #result-area {
-            display: none;
+        .vocab-item {
+            background: var(--light-blue);
+            padding: 12px;
+            border-radius: 8px;
             text-align: center;
         }
 
-        .score-display {
-            font-size: 3rem;
+        .pinyin { color: #e67e22; font-weight: bold; font-size: 0.9rem; }
+        .word { font-size: 1.2rem; font-weight: bold; margin: 5px 0; }
+
+        /* 重点词汇列表 */
+        .keyword-list dt {
             font-weight: bold;
-            color: var(--primary-color);
-            margin: 20px 0;
+            color: var(--accent);
+            margin-top: 15px;
+        }
+        .keyword-list dd {
+            margin-left: 0;
+            color: #555;
+            font-size: 0.95rem;
         }
 
-        .restart-btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1rem;
+        /* 核心知识点 */
+        .point-box {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .quote {
+            font-size: 1.1rem;
+            color: #c0392b;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #999;
         }
     </style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <h1>📚 知识重点闯关</h1>
-    <div class="lesson-info">五年级下册 第三课《月是故乡明》</div>
+<div class="container">
+    <header>
+        <h1>第3课《月是故乡明》知识归纳</h1>
+        <p class="author">作者：季羡林</p>
+    </header>
 
-    <div id="quiz-body">
-        <!-- 题目将通过JS动态插入 -->
-    </div>
+    <!-- 1. 生字认读 -->
+    <section>
+        <h2>一、生字认读（掌握音形）</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item"><div class="pinyin">miǎo</div><div class="word">浩渺</div></div>
+            <div class="vocab-item"><div class="pinyin">chèn</div><div class="word">陪衬</div></div>
+            <div class="vocab-item"><div class="pinyin">zhuì</div><div class="word">点缀</div></div>
+            <div class="vocab-item"><div class="pinyin">huáng</div><div class="word">晃亮</div></div>
+            <div class="vocab-item"><div class="pinyin">fú</div><div class="word">仿佛</div></div>
+            <div class="vocab-item"><div class="pinyin">shèn</div><div class="word">不可胜数</div></div>
+        </div>
+    </section>
 
-    <div id="result-area">
-        <h2>测试完成！</h2>
-        <div class="score-display" id="score">0</div>
-        <p id="feedback"></p>
-        <button class="restart-btn" onclick="location.reload()">重新挑战</button>
-    </div>
+    <!-- 2. 重点词汇积累 -->
+    <section>
+        <h2>二、重点词汇积累</h2>
+        <dl class="keyword-list">
+            <dt>烟波浩渺</dt>
+            <dd>形容水面辽阔，烟雾笼罩，看不清边际。文中指作者见过的异国湖泊景象。</dd>
+            
+            <dt>不可胜数</dt>
+            <dd>数也数不过来。形容数量极多。用于形容天上的星星或人生的往事。</dd>
+            
+            <dt>良辰美景</dt>
+            <dd>美好的时光和优美的景色。作者用此词反衬在美景中依然思念家乡的心情。</dd>
+            
+            <dt>乐此不疲</dt>
+            <dd>形容对某事特别感兴趣，沉溺其中而不觉疲倦。指童年玩耍的快乐。</dd>
+        </dl>
+    </section>
+
+    <!-- 3. 课文核心考点 -->
+    <section>
+        <h2>三、核心知识点讲解</h2>
+        <div class="point-box">
+            <strong>1. 主题思想：</strong> 本文是一篇抒情散文，作者以“月”为线索，通过对故乡平凡小月亮的回忆，表达了深沉的<strong>思乡之情</strong>和对童年生活的怀念。
+        </div>
+        <div class="point-box">
+            <strong>2. 写作手法：</strong> 课文运用了<strong>对比</strong>和<strong>衬托</strong>。作者用朗润园的月、国外的月等“大月亮”，来衬托故乡苇坑里那个“平凡的小月亮”，强调了“月是故乡明”的情感。
+        </div>
+        <div class="point-box">
+            <strong>3. 名句赏析：</strong>
+            <span class="quote">“露从今夜白，月是故乡明。”</span>
+            这句话出自杜甫的《月夜忆舍弟》，既是课文题目，也是全篇的情感核心：在游子心中，故乡的一切永远是最好的。
+        </div>
+    </section>
+
+    <footer>
+        小学五年级语文下册同步学习资料 | 部署于 GitHub Pages
+    </footer>
 </div>
-
-<script>
-    const quizData = [
-        {
-            question: "1. 本文的作者是季羡林，他是我国著名的（ ）。",
-            options: ["散文家、翻译家、佛学家", "小说家、诗人", "数学家、物理学家"],
-            correct: 0
-        },
-        {
-            question: "2. 下列词语中，书写完全正确的一组是（ ）。",
-            options: ["不可胜数 乐此不彼", "良辰美景 顶天立地", "烟波浩渺 陪衬"],
-            correct: 2
-        },
-        {
-            question: "3. “月是故乡明”这句诗出自哪位诗人的作品？",
-            options: ["李白", "杜甫", "王维"],
-            correct: 1
-        },
-        {
-            question: "4. 作者通过对比世界各地的月亮，主要是为了表达（ ）。",
-            options: ["国外的月亮没有中国的圆", "作者走过的地方很多", "对故乡及其小月亮的怀念之情"],
-            correct: 2
-        },
-        {
-            question: "5. 文中提到的“茂腔”属于哪里的地方戏曲？",
-            options: ["山东", "江苏", "四川"],
-            correct: 0
-        }
-    ];
-
-    let currentIdx = 0;
-    let score = 0;
-
-    function loadQuestion() {
-        const quizBody = document.getElementById('quiz-body');
-        const q = quizData[currentIdx];
-        
-        quizBody.innerHTML = `
-            <div class="question active">
-                <div class="question-text">${q.question}</div>
-                <div class="options">
-                    ${q.options.map((opt, i) => `
-                        <button class="option-btn" onclick="checkAnswer(${i})">${opt}</button>
-                    `).join('')}
-                </div>
-            </div>
-        `;
-    }
-
-    window.checkAnswer = function(selectedIdx) {
-        const btns = document.querySelectorAll('.option-btn');
-        const correctIdx = quizData[currentIdx].correct;
-
-        // 禁用所有按钮防止重复点击
-        btns.forEach(btn => btn.disabled = true);
-
-        if (selectedIdx === correctIdx) {
-            btns[selectedIdx].classList.add('correct');
-            score += 20;
-        } else {
-            btns[selectedIdx].classList.add('wrong');
-            btns[correctIdx].classList.add('correct');
-        }
-
-        setTimeout(() => {
-            currentIdx++;
-            if (currentIdx < quizData.length) {
-                loadQuestion();
-            } else {
-                showResult();
-            }
-        }, 1200);
-    }
-
-    function showResult() {
-        document.getElementById('quiz-body').style.display = 'none';
-        const resArea = document.getElementById('result-area');
-        resArea.style.display = 'block';
-        document.getElementById('score').innerText = score + "分";
-        
-        let feedback = "";
-        if(score === 100) feedback = "太棒了！你对本课掌握得非常扎实！";
-        else if(score >= 60) feedback = "不错哟，继续加油！";
-        else feedback = "要多翻翻课本，加强复习哦！";
-        document.getElementById('feedback').innerText = feedback;
-    }
-
-    loadQuestion();
-</script>
 
 </body>
 </html>
